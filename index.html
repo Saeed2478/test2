@@ -1,0 +1,2432 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>شگفتی‌های آسمان در شب و مراقبت از زمین — رصدخانه آموزشی سعیدرازورز</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Naskh+Arabic:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne style tokens */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts (RTL Persian families first) */
+      --font-headline: 'Noto Naskh Arabic', 'EB Garamond', serif;
+      --font-body: 'Vazirmatn', sans-serif;
+      --font-label: 'Vazirmatn', 'JetBrains Mono', monospace;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 14% 12%, rgba(223, 170, 91, 0.09), transparent 46%);
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --positive-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+
+      /* 3. Shared design_foundation tokens */
+      --positive: #52d19c;
+      --warning: #e8b84b;
+      --focus: #dfaa5b;
+
+      --display-size: clamp(2.15rem, 1.4rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.55rem, 1.2rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.8125rem, 0.78rem + 0.15vw, 0.875rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      letter-spacing: 0;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding-block: var(--space-xl) var(--space-lg);
+      padding-inline: var(--space-lg);
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .hero-title .accent-word {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-top: var(--space-sm);
+      margin-bottom: 0;
+      font-weight: 500;
+    }
+    .hero-lede {
+      color: var(--on-surface-variant);
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-lg);
+      max-width: 62ch;
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    /* Telemetry / Student Card */
+    .student-telemetry {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .telemetry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 500;
+    }
+    .score-hero-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .score-big {
+      font-family: var(--font-headline);
+      font-size: clamp(2rem, 1.6rem + 1.5vw, 2.75rem);
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .score-max {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .sky-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid color-mix(in srgb, var(--tertiary) 35%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .input-row {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: end;
+      flex-wrap: wrap;
+    }
+    .text-input {
+      flex: 1 1 180px;
+      min-height: 44px;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: var(--body-size);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+    }
+    .btn-active {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+    .btn-danger-outline {
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 45%, transparent);
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--error-tint);
+    }
+
+    /* Stage Scoreboard Strip */
+    .scoreboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stage-nav-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      text-align: right;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .stage-nav-card:hover {
+      background: var(--surface-container-high);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+    .stage-nav-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .stage-num {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .stage-score-pill {
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline);
+      color: var(--on-surface-variant);
+    }
+    .stage-score-pill.complete {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: color-mix(in srgb, var(--positive) 40%, transparent);
+    }
+    .stage-nav-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .stage-nav-meta {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Lesson Stage Sections */
+    .stage-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+    }
+    .stage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .stage-kicker {
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: var(--space-xs);
+    }
+    .stage-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .stage-summary-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Two-column editorial + interactive split */
+    .lesson-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .prose-col {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .prose-col p {
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+    .story-callout {
+      background: var(--surface-container-low);
+      border-right: 3px solid var(--primary);
+      border-top: var(--hairline);
+      border-left: var(--hairline);
+      border-bottom: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .story-callout-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      color: var(--primary);
+      margin: 0;
+      font-weight: 600;
+    }
+    .key-questions-list {
+      margin: 0;
+      padding-right: var(--space-lg);
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .fact-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .fact-card-label {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .fact-card-text {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    /* Interactive Lab Controls & Wells */
+    .lab-panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lab-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .lab-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .controls-row {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .svg-stage {
+      width: 100%;
+      min-height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      padding: var(--space-sm);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      max-height: 330px;
+      display: block;
+    }
+    .lab-caption {
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.65;
+    }
+
+    /* Data Tables */
+    .data-table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: var(--space-sm) var(--space-md);
+      text-align: right;
+      border-bottom: var(--hairline);
+    }
+    th {
+      color: var(--tertiary);
+      font-weight: 600;
+      background: var(--surface-container-low);
+      font-size: var(--label-size);
+    }
+    tr:last-child td { border-bottom: none; }
+    .num-cell {
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    tr.active-row td {
+      background: var(--surface-container-high);
+    }
+
+    /* Planet Explorer Chips */
+    .planet-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .planet-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .planet-chip.selected {
+      background: var(--brass-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .planet-detail-box {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Moon Phase Controls */
+    .slider-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .range-slider {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .night-pills {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .night-pill {
+      min-height: 44px;
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+    .night-pill.active {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Earth Care Checklist */
+    .pledge-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .pledge-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .pledge-item:hover {
+      background: var(--surface-container-high);
+    }
+    .pledge-item.checked {
+      background: var(--positive-tint);
+      border-color: color-mix(in srgb, var(--positive) 45%, transparent);
+    }
+    .pledge-checkbox {
+      width: 22px;
+      height: 22px;
+      margin-top: 3px;
+      accent-color: var(--positive);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Quiz Block */
+    .quiz-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+    .quiz-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--primary);
+    }
+    .question-card {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .question-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .question-text {
+      margin: 0;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .question-pts {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      text-align: right;
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.96rem;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+    .option-btn.correct {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .option-btn.wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .feedback-box {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.94rem;
+      display: none;
+    }
+    .feedback-box.show {
+      display: block;
+    }
+    .feedback-box.ok {
+      background: var(--positive-tint);
+      border: 1px solid color-mix(in srgb, var(--positive) 45%, transparent);
+      color: var(--on-surface);
+    }
+    .feedback-box.err {
+      background: var(--error-tint);
+      border: 1px solid color-mix(in srgb, var(--error) 45%, transparent);
+      color: var(--on-surface);
+    }
+
+    /* Final Report Card */
+    .report-panel {
+      background: var(--surface-container);
+      background-image: var(--brass-glow);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .report-stat {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .inline-status {
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      min-height: 1.4em;
+    }
+
+    .footer-note {
+      border-top: var(--hairline);
+      padding-block: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner,
+      .lesson-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .hero-header {
+        padding-inline: var(--space-md);
+      }
+      .night-pills {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .report-panel {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="hero-inner">
+      <div>
+        <div class="sky-badge">
+          <i data-lucide="compass" aria-hidden="true"></i>
+          <span>رصدخانه تعاملی علوم تجربی • درس هشتم: آسمان در شب</span>
+        </div>
+        <h1 class="hero-title" style="margin-top: var(--space-md);">
+          شگفتی‌های <span class="accent-word">آسمان در شب</span> و مراقبت از سیاره زمین
+        </h1>
+        <p class="deck-brass">دفترچه رصد و آزمون مرحله‌ای ویژه دانش‌آموز گرامی: <span id="hero-student-name">سعیدرازورز</span></p>
+        <p class="hero-lede">
+          در این سفر علمی چهارمرحله‌ای، همراه با داستان رصد آسمان در استان فارس، راز فاصله ستاره‌ها و صورت فلکی خرس بزرگ را کشف می‌کنید، هشت سیاره منظومه خورشیدی را روی مدارهایشان می‌گرداندید، ۱۴ شب ماه قمری را مشاهده می‌کنید و در پایان با پاسخ به پرسش‌های هر مرحله امتیاز خود را از ۱۰۰ ثبت می‌کنید.
+        </p>
+        <div class="controls-row">
+          <button type="button" class="btn btn-primary" onclick="scrollToSection('stage-1')">
+            <i data-lucide="telescope" aria-hidden="true"></i>
+            <span>شروع از مرحله اول</span>
+          </button>
+          <button type="button" class="btn" onclick="scrollToSection('final-report')">
+            <i data-lucide="award" aria-hidden="true"></i>
+            <span>مشاهده کارنامه نهایی</span>
+          </button>
+        </div>
+      </div>
+
+      <section class="panel student-telemetry" aria-label="وضعیت امتیاز و مشخصات دانش‌آموز">
+        <div class="telemetry-header">
+          <span class="coord-label">دفترچه امتیازات رصدگر</span>
+          <span id="completion-count" class="coord-label">۰ از ۱۱ پرسش پاسخ داده شده</span>
+        </div>
+
+        <div class="score-hero-row">
+          <div>
+            <div class="score-big">
+              <span id="total-score-val">0</span>
+              <span class="score-max">/ 100 امتیاز</span>
+            </div>
+          </div>
+          <span id="rank-badge" class="rank-badge">
+            <i data-lucide="sparkles" aria-hidden="true"></i>
+            <span id="rank-text">کاوشگر تازه‌کار</span>
+          </span>
+        </div>
+
+        <div class="progress-track" aria-label="پیشرفت کل آزمون">
+          <div id="total-progress-fill" class="progress-fill"></div>
+        </div>
+
+        <div class="field-group">
+          <label for="student-name-input" class="field-label">نام دانش‌آموز یا گروه رصد (قابل ویرایش)</label>
+          <div class="input-row">
+            <input id="student-name-input" type="text" class="text-input" value="سعیدرازورز" maxlength="40">
+            <button type="button" class="btn" onclick="saveStudentName()">ثبت نام</button>
+          </div>
+        </div>
+
+        <div class="controls-row" style="justify-content: space-between; border-top: var(--hairline); padding-top: var(--space-sm);">
+          <button type="button" class="btn btn-danger-outline" id="reset-all-btn" onclick="handleResetAll(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>شروع مجدد آزمون‌ها</span>
+          </button>
+          <span id="global-status-msg" class="inline-status" aria-live="polite"></span>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- 4-Stage Scoreboard -->
+    <section aria-label="خلاصه امتیاز مراحل">
+      <div class="scoreboard-grid">
+        <button type="button" class="stage-nav-card" onclick="scrollToSection('stage-1')">
+          <div class="stage-nav-top">
+            <span class="stage-num">مرحله ۱</span>
+            <span id="nav-score-1" class="stage-score-pill">0 / 25</span>
+          </div>
+          <h2 class="stage-nav-title">ستاره‌ها، نی‌ها و کهکشان</h2>
+          <span id="nav-meta-1" class="stage-nav-meta">۰ از ۳ پرسش تکمیل شده</span>
+        </button>
+
+        <button type="button" class="stage-nav-card" onclick="scrollToSection('stage-2')">
+          <div class="stage-nav-top">
+            <span class="stage-num">مرحله ۲</span>
+            <span id="nav-score-2" class="stage-score-pill">0 / 30</span>
+          </div>
+          <h2 class="stage-nav-title">منظومه خورشیدی و سیاره‌ها</h2>
+          <span id="nav-meta-2" class="stage-nav-meta">۰ از ۳ پرسش تکمیل شده</span>
+        </button>
+
+        <button type="button" class="stage-nav-card" onclick="scrollToSection('stage-3')">
+          <div class="stage-nav-top">
+            <span class="stage-num">مرحله ۳</span>
+            <span id="nav-score-3" class="stage-score-pill">0 / 25</span>
+          </div>
+          <h2 class="stage-nav-title">ماه قمری و مطالعه فضا</h2>
+          <span id="nav-meta-3" class="stage-nav-meta">۰ از ۳ پرسش تکمیل شده</span>
+        </button>
+
+        <button type="button" class="stage-nav-card" onclick="scrollToSection('stage-4')">
+          <div class="stage-nav-top">
+            <span class="stage-num">مرحله ۴</span>
+            <span id="nav-score-4" class="stage-score-pill">0 / 20</span>
+          </div>
+          <h2 class="stage-nav-title">مراقبت از سیاره زمین</h2>
+          <span id="nav-meta-4" class="stage-nav-meta">۰ از ۲ پرسش تکمیل شده</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- STAGE 1 -->
+    <section id="stage-1" class="stage-section">
+      <div class="stage-header">
+        <div>
+          <div class="stage-kicker">مرحله اول آموزش و آزمون • رصد آسمان شب</div>
+          <h2 class="stage-heading">چرا فاصله ستاره‌ها یکسان نیست و در روز دیده نمی‌شوند؟</h2>
+        </div>
+        <div class="stage-summary-badge">
+          <i data-lucide="star" aria-hidden="true"></i>
+          <span>امتیاز مرحله ۱: <strong id="stage-score-1">0</strong> از ۲۵</span>
+        </div>
+      </div>
+
+      <div class="lesson-split">
+        <div class="prose-col">
+          <div class="story-callout">
+            <h3 class="story-callout-title">مشاهده آسمان در سفر استان فارس</h3>
+            <p>
+              ایمان که می‌خواست با زندگی عشایر آشنا شود، با عمویش به استان فارس سفر کرد. هنگام غروب خورشید نقطه درخشانی نظر او را جلب کرد و با تاریک شدن هوا، آسمان را پر از نقطه‌های روشن دید. پس از آن سه پرسش مهم در ذهنش شکل گرفت:
+            </p>
+            <ul class="key-questions-list">
+              <li>چرا برخی نقطه‌ها نورانی‌تر دیده می‌شوند؟</li>
+              <li>چرا در روز این نقطه‌ها را نمی‌بینیم؟</li>
+              <li>آیا فاصله همه این نقطه‌های نورانی از ما به یک اندازه است؟</li>
+            </ul>
+          </div>
+
+          <p>
+            <strong>کهکشان راه شیری و خورشید:</strong> همه نقطه‌های نورانی آسمان شب در مجموعه‌هایی به نام <strong>کهکشان</strong> قرار دارند. کهکشانی که ما در آن زندگی می‌کنیم، <strong>کهکشان راه شیری</strong> نام دارد. خورشید یکی از ستاره‌های همین کهکشان است. چون خورشید از خود نور دارد به آن <strong>ستاره</strong> می‌گویند و از آنجا که نزدیک‌ترین ستاره به زمین است، نور شدید آن در روز مانع دیدن ستاره‌های دوردست می‌شود.
+          </p>
+
+          <p>
+            <strong>صورت فلکی خرس بزرگ (دُبِّ اکبر):</strong> فاصله ستاره‌ها با زمین یکسان نیست؛ برخی نزدیک‌تر و برخی بسیار دورترند. ستاره‌شناسان قدیم با وصل کردن فرضی ستاره‌های کنار هم، شکل‌هایی مانند <strong>خرس بزرگ (دُبِّ اکبر)</strong> را تصور و نام‌گذاری می‌کردند.
+          </p>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <h3 class="lab-title">آزمایشگاه تعاملی ۷ نی: رمزگشایی از شکل دُبِّ اکبر</h3>
+            <span class="sky-badge">سه زاویه دید</span>
+          </div>
+
+          <div class="controls-row">
+            <button type="button" class="btn btn-active" id="view-top-btn" onclick="setStrawView('top')">مشاهده از بالا (۱)</button>
+            <button type="button" class="btn" id="view-front-btn" onclick="setStrawView('front')">مشاهده از روبه‌رو (۲)</button>
+            <button type="button" class="btn" id="view-side-btn" onclick="setStrawView('side')">مشاهده از کنار (۳)</button>
+            <button type="button" class="btn" id="toggle-lines-btn" onclick="toggleConstellationLines()">وصل کردن نقطه‌ها: روشن</button>
+          </div>
+
+          <div class="svg-stage" id="straw-svg-container" aria-label="شبیه‌ساز آزمایش ۷ نی و صورت فلکی خرس بزرگ"></div>
+
+          <p id="straw-view-caption" class="lab-caption"></p>
+
+          <div class="data-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>شماره نی</th>
+                  <th>۱</th>
+                  <th>۲</th>
+                  <th>۳</th>
+                  <th>۴</th>
+                  <th>۵</th>
+                  <th>۶</th>
+                  <th>۷</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>طول نی (سانتی‌متر)</td>
+                  <td class="num-cell">10</td>
+                  <td class="num-cell">13</td>
+                  <td class="num-cell">9</td>
+                  <td class="num-cell">8</td>
+                  <td class="num-cell">6</td>
+                  <td class="num-cell">7</td>
+                  <td class="num-cell">11</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-panel" id="quiz-stage-1"></div>
+    </section>
+
+    <!-- STAGE 2 -->
+    <section id="stage-2" class="stage-section">
+      <div class="stage-header">
+        <div>
+          <div class="stage-kicker">مرحله دوم آموزش و آزمون • منظومه خورشیدی</div>
+          <h2 class="stage-heading">هشت سیاره در مدار خورشید و تفاوت ستاره با سیاره</h2>
+        </div>
+        <div class="stage-summary-badge">
+          <i data-lucide="orbit" aria-hidden="true"></i>
+          <span>امتیاز مرحله ۲: <strong id="stage-score-2">0</strong> از ۳۰</span>
+        </div>
+      </div>
+
+      <div class="lesson-split">
+        <div class="prose-col">
+          <p>
+            <strong>منظومه خورشیدی (منظومه شمسی):</strong> زمین همراه با <strong>هفت سیاره دیگر</strong> به دور خورشید می‌چرخد. خورشید و هر چیزی که به دور آن می‌گردد، منظومه خورشیدی نامیده می‌شود. به مسیر حرکت سیاره‌ها به دور خورشید <strong>مدار</strong> می‌گویند. چون هر سیاره روی مدار ویژه خود و <strong>برخلاف حرکت عقربه‌های ساعت</strong> می‌چرخد، سیاره‌ها به هم برخورد نمی‌کنند.
+          </p>
+
+          <div class="fact-grid">
+            <div class="fact-card">
+              <span class="fact-card-label">تفاوت ستاره و سیاره</span>
+              <p class="fact-card-text">ستاره (مانند خورشید) از خود نور دارد، اما سیاره از خود نوری ندارد و تنها نور خورشید را بازتاب می‌کند.</p>
+            </div>
+            <div class="fact-card">
+              <span class="fact-card-label">سال خورشیدی و تقویم شمسی</span>
+              <p class="fact-card-text">از یک دور گردش هر سیاره به دور خورشید، سال آن سیاره پدید می‌آید. سال زمین حدود ۳۶۵ شبانه‌روز است و تقویم ما بر همین اساس تنظیم شده است.</p>
+            </div>
+          </div>
+
+          <div class="data-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ترتیب</th>
+                  <th>نام سیاره (نام قدیمی)</th>
+                  <th>شعاع مدار مدل حیاط (<bdi dir="ltr">cm</bdi>)</th>
+                  <th>ویژگی مهم در درس</th>
+                </tr>
+              </thead>
+              <tbody id="planets-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <h3 class="lab-title">رصدخانه منظومه شمسی: مدارها و بازتاب نور</h3>
+            <button type="button" class="btn" id="orbit-anim-btn" onclick="toggleOrbitAnimation()">
+              <i data-lucide="pause" aria-hidden="true"></i>
+              <span>توقف چرخش مدارها</span>
+            </button>
+          </div>
+
+          <div class="svg-stage" id="solar-svg-container" aria-label="نمودار تعاملی مدار هشت سیاره به دور خورشید"></div>
+
+          <div class="controls-row" style="justify-content: space-between;">
+            <span class="coord-label">برای بررسی ویژگی‌ها، یک سیاره را انتخاب کنید:</span>
+            <button type="button" class="btn" id="light-demo-btn" onclick="toggleLightReflectionDemo()">نمایش بازتاب نور خورشید: خاموش</button>
+          </div>
+
+          <div class="planet-chips" id="planet-chips"></div>
+
+          <div class="planet-detail-box" id="planet-detail-box"></div>
+        </div>
+      </div>
+
+      <div class="quiz-panel" id="quiz-stage-2"></div>
+    </section>
+
+    <!-- STAGE 3 -->
+    <section id="stage-3" class="stage-section">
+      <div class="stage-header">
+        <div>
+          <div class="stage-kicker">مرحله سوم آموزش و آزمون • ماه قمری و ابزارهای رصد</div>
+          <h2 class="stage-heading">چرا شکل ماه در شب‌های مختلف تغییر می‌کند؟</h2>
+        </div>
+        <div class="stage-summary-badge">
+          <i data-lucide="moon" aria-hidden="true"></i>
+          <span>امتیاز مرحله ۳: <strong id="stage-score-3">0</strong> از ۲۵</span>
+        </div>
+      </div>
+
+      <div class="lesson-split">
+        <div class="prose-col">
+          <p>
+            <strong>ماه، نزدیک‌ترین همسایه زمین:</strong> ماه به دور زمین می‌چرخد و برخلاف خورشید، از خود نوری ندارد؛ بلکه نور خورشید را بازتاب می‌کند که به آن <strong>مهتاب</strong> می‌گویند. تفاوت مهم ماه با سیاره‌ها این است که سیاره‌ها به دور خورشید می‌چرخند، اما ماه به دور زمین می‌گردد.
+          </p>
+
+          <div class="fact-grid">
+            <div class="fact-card">
+              <span class="fact-card-label">سطح کره ماه</span>
+              <p class="fact-card-text">در کره ماه آب و هوا وجود ندارد. سطح آن ناهموار است و گودال‌های کوچک و بزرگ زیادی دارد.</p>
+            </div>
+            <div class="fact-card">
+              <span class="fact-card-label">ماه قمری</span>
+              <p class="fact-card-text">یک دور چرخش کامل ماه به دور زمین حدود چهار هفته طول می‌کشد که به آن ماه قمری می‌گویند.</p>
+            </div>
+          </div>
+
+          <div class="story-callout">
+            <h3 class="story-callout-title">راه‌های مطالعه فضا و میراث رصدخانه ری</h3>
+            <p>
+              حدود <strong>هزار سال پیش</strong>، اولین رصدخانه در ایران در <strong>شهر ری</strong> ساخته شد. امروزه ستاره‌شناسان با استفاده از <strong>تلسکوپ</strong> شناخت دقیق‌تری از ستاره‌ها و سیاره‌ها به دست آورده‌اند و انسان با پیشرفت علم و فناوری توانسته است به خارج از زمین سفر کند.
+            </p>
+          </div>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <h3 class="lab-title">شبیه‌ساز ۱۴ شب اول ماه قمری (جدول رصد شبانه)</h3>
+            <span id="moon-night-badge" class="sky-badge">شب ۱ ماه قمری</span>
+          </div>
+
+          <div class="svg-stage" id="moon-svg-container" aria-label="شبیه‌ساز فازهای ماه در شب‌های ۱ تا ۱۴ ماه قمری"></div>
+
+          <div class="slider-wrap">
+            <label for="moon-night-slider" class="field-label">انتخاب شب مشاهده (<span id="moon-slider-readout">شب ۱ از ۱۴</span>)</label>
+            <input id="moon-night-slider" type="range" min="1" max="14" value="1" class="range-slider" oninput="setMoonNightFromSlider(this.value)">
+          </div>
+
+          <div class="night-pills" id="moon-night-pills"></div>
+
+          <p id="moon-phase-caption" class="lab-caption"></p>
+        </div>
+      </div>
+
+      <div class="quiz-panel" id="quiz-stage-3"></div>
+    </section>
+
+    <!-- STAGE 4 -->
+    <section id="stage-4" class="stage-section">
+      <div class="stage-header">
+        <div>
+          <div class="stage-kicker">مرحله چهارم آموزش و آزمون • مسئولیت زیست‌محیطی</div>
+          <h2 class="stage-heading">سهم ما در مراقبت از سیاره زیبای زمین چیست؟</h2>
+        </div>
+        <div class="stage-summary-badge">
+          <i data-lucide="shield-check" aria-hidden="true"></i>
+          <span>امتیاز مرحله ۴: <strong id="stage-score-4">0</strong> از ۲۰</span>
+        </div>
+      </div>
+
+      <div class="lesson-split">
+        <div class="prose-col">
+          <p>
+            زمین از فضا به شکل کره آبی و سفید زیبایی دیده می‌شود. زمین دارای <strong>هوا، آب و خاک</strong> است و نه زیاد گرم و نه زیاد سرد است؛ به همین دلیل تنها سیاره منظومه خورشیدی است که گیاهان، جانوران و انسان‌ها روی آن زندگی می‌کنند. اگر آب، خاک و هوای زمین آلوده شود، زندگی همه جانداران در خطر می‌افتد.
+          </p>
+
+          <div class="panel-low" style="display: grid; gap: var(--space-md);">
+            <div class="lab-header">
+              <h3 class="lab-title">پیمان‌نامه نگهبان زمین</h3>
+              <span id="pledge-count-badge" class="sky-badge">۰ از ۵ اقدام انتخاب شده</span>
+            </div>
+            <p class="lab-caption">
+              اقدام‌هایی را که در زندگی روزمره و سفرها انجام می‌دهید علامت بزنید تا تعهد شما در دفترچه رصدخانه ثبت شود:
+            </p>
+            <div class="pledge-list" id="earth-pledge-list"></div>
+            <div class="field-group">
+              <label for="custom-pledge-input" class="field-label">پیشنهاد یا تعهد شخصی شما برای مراقبت از زمین</label>
+              <div class="input-row">
+                <input id="custom-pledge-input" type="text" class="text-input" placeholder="مثال: کاشت نهال در حیاط مدرسه یا خانه" maxlength="80">
+                <button type="button" class="btn btn-primary" onclick="saveCustomPledge()">ثبت تعهد</button>
+              </div>
+              <span id="pledge-status-msg" class="inline-status" aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-panel">
+          <div class="lab-header">
+            <h3 class="lab-title">شاخص پایداری زیست‌محیطی سیاره زمین</h3>
+            <span id="earth-health-pct" class="rank-badge">۰ درصد</span>
+          </div>
+          <div class="svg-stage" id="earth-svg-container" aria-label="نمایش بصری سلامت هوا، آب و خاک سیاره زمین"></div>
+          <p id="earth-health-caption" class="lab-caption"></p>
+        </div>
+      </div>
+
+      <div class="quiz-panel" id="quiz-stage-4"></div>
+    </section>
+
+    <!-- FINAL REPORT -->
+    <section id="final-report" class="report-panel" aria-label="کارنامه نهایی و جمع‌بندی امتیازات">
+      <div class="stage-header">
+        <div>
+          <div class="stage-kicker">گزارش جامع رصدخانه آموزشی</div>
+          <h2 class="stage-heading">کارنامه نهایی <span id="report-student-name">سعیدرازورز</span></h2>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="exportSummaryReport()">
+          <i data-lucide="download" aria-hidden="true"></i>
+          <span>دانلود کارنامه متنی</span>
+        </button>
+      </div>
+
+      <div class="report-grid">
+        <div class="report-stat">
+          <span class="coord-label">مجموع امتیاز کل</span>
+          <strong class="score-big" id="report-total-score">0</strong>
+          <span class="stage-nav-meta">از مجموع ۱۰۰ امتیاز</span>
+        </div>
+        <div class="report-stat">
+          <span class="coord-label">درصد موفقیت</span>
+          <strong class="score-big" id="report-percent">0%</strong>
+          <span class="stage-nav-meta" id="report-answered-summary">۰ از ۱۱ پرسش پاسخ داده شده</span>
+        </div>
+        <div class="report-stat">
+          <span class="coord-label">درجه علمی کسب‌شده</span>
+          <strong style="font-family: var(--font-headline); font-size: var(--subhead-size); color: var(--on-surface);" id="report-rank-title">کاوشگر تازه‌کار</strong>
+          <span class="stage-nav-meta" id="report-earth-pledges">۰ تعهد زیست‌محیطی ثبت‌شده</span>
+        </div>
+      </div>
+
+      <div class="observation-well" id="report-advice-box">
+        هنوز آزمونی تکمیل نشده است. از مرحله اول آغاز کنید و با آزمایش‌های تعاملی و پاسخ به پرسش‌ها امتیاز خود را افزایش دهید.
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>منبع آموزشی: کتاب علوم تجربی پایه چهارم ابتدایی — درس هشتم: آسمان در شب</span>
+      <span>طراحی‌شده برای یادگیری تعاملی و آزمون مرحله‌ای دانش‌آموزان (سعیدرازورز)</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    const STRAWS = [
+      { id: 1, len: 10, xTop: 65, yTop: 95, xFront: 70, xSide: 95 },
+      { id: 2, len: 13, xTop: 125, yTop: 80, xFront: 125, xSide: 80 },
+      { id: 3, len: 9, xTop: 185, yTop: 108, xFront: 180, xSide: 108 },
+      { id: 4, len: 8, xTop: 245, yTop: 132, xFront: 235, xSide: 132 },
+      { id: 5, len: 6, xTop: 255, yTop: 215, xFront: 248, xSide: 215 },
+      { id: 6, len: 7, xTop: 345, yTop: 208, xFront: 330, xSide: 208 },
+      { id: 7, len: 11, xTop: 335, yTop: 125, xFront: 320, xSide: 125 }
+    ];
+
+    const PLANETS = [
+      {
+        order: 1,
+        name: `تیر (عُطارِد)`,
+        short: `تیر`,
+        radiusCm: 20,
+        orbitR: 38,
+        size: 5,
+        speed: 2.2,
+        colorVar: `var(--on-surface-variant)`,
+        summary: `نزدیک‌ترین سیاره به خورشید که روی نخستین مدار قرار دارد و چرخش آن به دور خورشید سریع‌تر از سیاره‌های دورتر است.`
+      },
+      {
+        order: 2,
+        name: `ناهید (زهره)`,
+        short: `ناهید`,
+        radiusCm: 32,
+        orbitR: 54,
+        size: 7,
+        speed: 1.7,
+        colorVar: `var(--primary)`,
+        summary: `سیاره ناهید نور خورشید را به خوبی بازتاب می‌دهد و در آسمان بسیار پرنور دیده می‌شود؛ گاهی قبل از طلوع خورشید و گاهی بعد از غروب خورشید قابل مشاهده است و از مشتری بسیار گرم‌تر است.`
+      },
+      {
+        order: 3,
+        name: `زمین (اَرض)`,
+        short: `زمین`,
+        radiusCm: 46,
+        orbitR: 72,
+        size: 8,
+        speed: 1.35,
+        colorVar: `var(--tertiary)`,
+        summary: `سیاره ما دارای هوا، آب و خاک است؛ نه زیاد گرم و نه زیاد سرد است. از فضا به شکل کره آبی و سفید دیده می‌شود و سال آن حدود ۳۶۵ شبانه‌روز (مبنای تقویم خورشیدی یا شمسی) است.`
+      },
+      {
+        order: 4,
+        name: `بهرام (مریخ)`,
+        short: `بهرام`,
+        radiusCm: 72,
+        orbitR: 91,
+        size: 6,
+        speed: 1.05,
+        colorVar: `var(--data-4)`,
+        summary: `بهرام از روی زمین به شکل نقطه نورانی به رنگ قرمز دیده می‌شود و جنس آن از سنگ است.`
+      },
+      {
+        order: 5,
+        name: `مشتری (برجیس)`,
+        short: `مشتری`,
+        radiusCm: 252,
+        orbitR: 114,
+        size: 13,
+        speed: 0.72,
+        colorVar: `var(--primary)`,
+        summary: `پنجمین سیاره منظومه خورشیدی و در مدار بسیار دورتری نسبت به ناهید قرار دارد؛ بنابراین از ناهید بسیار سردتر است.`
+      },
+      {
+        order: 6,
+        name: `کیوان (زحل)`,
+        short: `کیوان`,
+        radiusCm: 320,
+        orbitR: 136,
+        size: 11,
+        speed: 0.54,
+        colorVar: `var(--on-primary-container)`,
+        hasRing: true,
+        summary: `ششمین سیاره منظومه خورشیدی که با حلقه‌های مشخص خود شناخته می‌شود.`
+      },
+      {
+        order: 7,
+        name: `اورانوس`,
+        short: `اورانوس`,
+        radiusCm: 920,
+        orbitR: 156,
+        size: 9,
+        speed: 0.38,
+        colorVar: `var(--tertiary)`,
+        summary: `هفتمین سیاره منظومه خورشیدی که در فواصل بسیار دور از خورشید حرکت می‌کند.`
+      },
+      {
+        order: 8,
+        name: `نپتون`,
+        short: `نپتون`,
+        radiusCm: 1440,
+        orbitR: 174,
+        size: 9,
+        speed: 0.28,
+        colorVar: `var(--data-2)`,
+        summary: `دورترین سیاره منظومه شمسی است. جنس نپتون از گاز است و به دلیل بزرگ‌ترین مدار و دوری از خورشید، سال آن از بقیه سیاره‌ها طولانی‌تر است.`
+      }
+    ];
+
+    const EARTH_PLEDGES = [
+      { id: `water`, text: `هنگام مسواک زدن شیر آب را باز نمی‌گذارم و از یک لیوان آب استفاده می‌کنم.` },
+      { id: `bin`, text: `زباله روی زمین نمی‌ریزم؛ آن را برمی‌دارم و در سطل مخصوص زباله می‌اندازم.` },
+      { id: `cloth_bag`, text: `من و خانواده‌ام برای خرید از کیسه‌های پارچه‌ای استفاده می‌کنیم تا کیسه‌های نایلونی زمین را آلوده نکند.` },
+      { id: `travel_clean`, text: `در مسافرت زباله‌ها را در جنگل و کنار رود و دریا نمی‌ریزیم تا محل زندگی جانوران و گیاهان آلوده نشود.` },
+      { id: `public_transit`, text: `با استفاده از وسایل حمل‌ونقل عمومی به جای خودروی شخصی هوا را سالم نگه می‌داریم تا آسمانی آبی داشته باشیم.` }
+    ];
+
+    const QUIZ_STAGES = [
+      {
+        stageId: 1,
+        title: `آزمون مرحله اول: ستاره‌ها و آزمایش نی‌ها`,
+        maxScore: 25,
+        questions: [
+          {
+            id: `s1_q1`,
+            points: 8,
+            prompt: `۱. چرا در طول روز ستاره‌های آسمان را نمی‌بینیم؟`,
+            options: [
+              `زیرا ستاره‌ها در روز خاموش می‌شوند و نور ندارند`,
+              `زیرا نور شدید خورشید (نزدیک‌ترین ستاره به زمین) مانع دیدن آن‌ها می‌شود`,
+              `زیرا همه ستاره‌ها در روز به پشت زمین می‌روند`,
+              `زیرا ابرها همیشه جلوی همه ستاره‌ها را می‌گیرند`
+            ],
+            correctIdx: 1,
+            explanation: `ستاره‌ها در روز هم در آسمان هستند، اما چون خورشید نزدیک‌ترین ستاره به زمین است، نور شدید آن نمی‌گذارد نور ستاره‌های دورتر را ببینیم.`
+          },
+          {
+            id: `s1_q2`,
+            points: 8,
+            prompt: `۲. در آزمایش ۷ نی، مشاهده از روبه‌رو و کنار چه حقیقتی را درباره ستاره‌ها نشان می‌دهد؟`,
+            options: [
+              `فاصله همه ستاره‌ها از زمین به یک اندازه است`,
+              `ستاره‌ها فقط به شکل دُبِّ اکبر وجود دارند`,
+              `فاصله نقطه‌های نورانی (ستاره‌ها) از زمین یکسان نیست؛ برخی نزدیک‌تر و برخی دورترند`,
+              `ستاره‌ها از ورق آلومینیم ساخته شده‌اند`
+            ],
+            correctIdx: 2,
+            explanation: `از بالا شکل خرس بزرگ (ملاقه) دیده می‌شود، اما از کنار و روبه‌رو طول متفاوت نی‌ها نشان می‌دهد فاصله ستاره‌ها از ما یکسان نیست.`
+          },
+          {
+            id: `s1_q3`,
+            points: 9,
+            prompt: `۳. به چه دلیل خورشید یک «ستاره» محسوب می‌شود و در کدام کهکشان قرار دارد؟`,
+            options: [
+              `از خود نور دارد و در کهکشان راه شیری قرار دارد`,
+              `نور خود را از ماه می‌گیرد و در کهکشان آندرومدا است`,
+              `بزرگ‌ترین سیاره است و در مرکز زمین قرار دارد`,
+              `جنس آن از سنگ است و به دور زمین می‌چرخد`
+            ],
+            correctIdx: 0,
+            explanation: `خورشید از خود نور دارد و به همین دلیل ستاره است؛ زمین و خورشید در کهکشان راه شیری قرار دارند.`
+          }
+        ]
+      },
+      {
+        stageId: 2,
+        title: `آزمون مرحله دوم: منظومه خورشیدی و سیاره‌ها`,
+        maxScore: 30,
+        questions: [
+          {
+            id: `s2_q1`,
+            points: 10,
+            prompt: `۱. کدام سیاره دورترین سیاره منظومه شمسی است، جنس آن از گاز است و طولانی‌ترین سال را دارد؟`,
+            options: [
+              `بهرام (مریخ)`,
+              `ناهید (زهره)`,
+              `کیوان (زحل)`,
+              `نپتون`
+            ],
+            correctIdx: 3,
+            explanation: `نپتون دورترین سیاره منظومه شمسی است، جنس آن از گاز است و چون طولانی‌ترین مدار را به دور خورشید دارد، سال آن از بقیه طولانی‌تر است.`
+          },
+          {
+            id: `s2_q2`,
+            points: 10,
+            prompt: `۲. درباره سیاره‌های بهرام (مریخ) و ناهید (زهره) کدام گزینه درست است؟`,
+            options: [
+              `بهرام آبی‌رنگ و از گاز است؛ ناهید از مشتری سردتر است`,
+              `بهرام به رنگ قرمز دیده می‌شود و جنس آن از سنگ است؛ ناهید نور خورشید را بازتاب می‌کند و از مشتری گرم‌تر است`,
+              `هر دو از خود نور دارند و جزو ستاره‌ها هستند`,
+              `هر دو به دور زمین می‌چرخند`
+            ],
+            correctIdx: 1,
+            explanation: `بهرام از روی زمین به شکل نقطه نورانی قرمز دیده می‌شود و جنس آن از سنگ است؛ ناهید نیز به خورشید نزدیک‌تر است و نور آن را بازتاب می‌کند.`
+          },
+          {
+            id: `s2_q3`,
+            points: 10,
+            prompt: `۳. چرا سیاره‌ها هنگام گردش به دور خورشید به هم برخورد نمی‌کنند و جهت چرخش آن‌ها چگونه است؟`,
+            options: [
+              `هر سیاره در مدار جداگانه خود و برخلاف حرکت عقربه‌های ساعت می‌چرخد`,
+              `هر سیاره در جهت عقربه‌های ساعت و روی یک خط مشترک می‌چرخد`,
+              `سیاره‌ها اصلاً حرکت نمی‌کنند و ثابت هستند`,
+              `ماه جلوی برخورد سیاره‌ها را می‌گیرد`
+            ],
+            correctIdx: 0,
+            explanation: `سیاره‌ها هر کدام روی مدار مشخص خود و برخلاف جهت حرکت عقربه‌های ساعت به دور خورشید می‌چرخند؛ بنابراین به هم برخورد نمی‌کنند.`
+          }
+        ]
+      },
+      {
+        stageId: 3,
+        title: `آزمون مرحله سوم: ماه قمری و مطالعه فضا`,
+        maxScore: 25,
+        questions: [
+          {
+            id: `s3_q1`,
+            points: 8,
+            prompt: `۱. تفاوت اصلی ماه با سیاره‌های منظومه شمسی چیست؟`,
+            options: [
+              `ماه از خود نور دارد ولی سیاره‌ها ندارند`,
+              `سیاره‌ها به دور خورشید می‌چرخند، اما ماه به دور زمین می‌چرخد`,
+              `ماه آب و هوا دارد ولی زمین ندارد`,
+              `یک دور چرخش ماه ۳۶۵ روز طول می‌کشد`
+            ],
+            correctIdx: 1,
+            explanation: `سیاره‌ها در مدارهایی به دور خورشید گردش می‌کنند، در حالی که ماه نزدیک‌ترین همسایه زمین است و در حدود چهار هفته به دور زمین می‌چرخد.`
+          },
+          {
+            id: `s3_q2`,
+            points: 8,
+            prompt: `۲. کدام ویژگی درباره کره ماه درست است؟`,
+            options: [
+              `دارای اقیانوس‌های بزرگ و هوای قابل تنفس است`,
+              `آب و هوا ندارد، سطح آن ناهموار و دارای گودال‌های کوچک و بزرگ است`,
+              `نور مهتاب را از ستاره قطبی می‌گیرد`,
+              `همیشه در آسمان به یک شکل کامل دیده می‌شود`
+            ],
+            correctIdx: 1,
+            explanation: `در کره ماه آب و هوا وجود ندارد، سطح آن ناهموار و پر از گودال است و نور مهتاب حاصل بازتاب نور خورشید است.`
+          },
+          {
+            id: `s3_q3`,
+            points: 9,
+            prompt: `۳. اولین رصدخانه ایران حدود هزار سال پیش در کدام شهر ساخته شد و نام علمی چرخش حدوداً چهارهفته‌ای ماه چیست؟`,
+            options: [
+              `شهر شیراز — سال خورشیدی`,
+              `شهر ری — ماه قمری`,
+              `شهر اصفهان — مدار سیاره`,
+              `شهر تبریز — کهکشان راه شیری`
+            ],
+            correctIdx: 1,
+            explanation: `حدود هزار سال پیش اولین رصدخانه در ایران و در شهر ری ساخته شد و چرخش حدود چهارهفته‌ای ماه به دور زمین «ماه قمری» نام دارد.`
+          }
+        ]
+      },
+      {
+        stageId: 4,
+        title: `آزمون مرحله چهارم: مراقبت از سیاره زمین`,
+        maxScore: 20,
+        questions: [
+          {
+            id: `s4_q1`,
+            points: 10,
+            prompt: `۱. کدام اقدام به سالم نگه داشتن هوا و داشتن آسمانی آبی کمک می‌کند؟`,
+            options: [
+              `استفاده از کیسه‌های نایلونی بیشتر هنگام خرید`,
+              `استفاده از وسایل حمل‌ونقل عمومی به جای خودروی شخصی`,
+              `باز گذاشتن شیر آب هنگام مسواک زدن`,
+              `ریختن زباله در کنار رودخانه‌ها`
+            ],
+            correctIdx: 1,
+            explanation: `در درس توصیه شده با استفاده از وسایل حمل‌ونقل عمومی به جای خودروی شخصی هوا را سالم نگه داریم تا آسمانی آبی داشته باشیم.`
+          },
+          {
+            id: `s4_q2`,
+            points: 10,
+            prompt: `۲. برای صرفه‌جویی در آب و جلوگیری از آلودگی خاک هنگام خرید و مسافرت کدام رفتار درست است؟`,
+            options: [
+              `مسواک زدن با یک لیوان آب، استفاده از کیسه پارچه‌ای و نریختن زباله در طبیعت`,
+              `شست‌وشوی مداوم ماشین در کنار رودخانه`,
+              `استفاده از کیسه‌های نایلونی یک‌بارمصرف در همه خریدها`,
+              `رها کردن زباله‌ها در جنگل تا به خاک برگردند`
+            ],
+            correctIdx: 0,
+            explanation: `استفاده از یک لیوان آب هنگام مسواک زدن، همراه داشتن کیسه پارچه‌ای برای خرید و نریختن زباله در جنگل و کنار رود از راهکارهای اصلی مراقبت از زمین است.`
+          }
+        ]
+      }
+    ];
+
+    let appState = {
+      studentName: `سعیدرازورز`,
+      strawView: `top`,
+      showConstellationLines: true,
+      selectedPlanetOrder: 3,
+      orbitAnimating: true,
+      lightDemo: false,
+      moonNight: 1,
+      pledges: [],
+      customPledge: ``,
+      answers: {}
+    };
+
+    let orbitAngleBase = 0;
+    let orbitAnimFrame = null;
+    let lastTickTime = null;
+
+    function toPersianDigits(val) {
+      const map = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+      return String(val).replace(/\d/g, function(d) { return map[Number(d)]; });
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Safe fallback if host is unavailable in standalone preview
+        }
+      }
+    }
+
+    function getStageScore(stageObj) {
+      let score = 0;
+      let answered = 0;
+      stageObj.questions.forEach(function(q) {
+        const chosen = appState.answers[q.id];
+        if (typeof chosen === `number`) {
+          answered += 1;
+          if (chosen === q.correctIdx) {
+            score += q.points;
+          }
+        }
+      });
+      return { score: score, answered: answered, totalQ: stageObj.questions.length };
+    }
+
+    function getRankLabel(totalScore, answeredCount) {
+      if (answeredCount === 0) return `کاوشگر تازه‌کار`;
+      if (totalScore >= 85) return `اخترشناس و نگهبان برتر زمین`;
+      if (totalScore >= 60) return `رصدگر ماهر آسمان شب`;
+      if (totalScore >= 30) return `کاوشگر منظومه شمسی`;
+      return `رصدگر در مسیر کشف`;
+    }
+
+    function updateAllScoreboards() {
+      let grandScore = 0;
+      let grandAnswered = 0;
+      let grandQuestions = 0;
+
+      QUIZ_STAGES.forEach(function(st) {
+        const res = getStageScore(st);
+        grandScore += res.score;
+        grandAnswered += res.answered;
+        grandQuestions += res.totalQ;
+
+        const navScore = document.getElementById(`nav-score-` + st.stageId);
+        if (navScore) {
+          navScore.textContent = toPersianDigits(res.score) + ` / ` + toPersianDigits(st.maxScore);
+          if (res.answered === res.totalQ) {
+            navScore.classList.add(`complete`);
+          } else {
+            navScore.classList.remove(`complete`);
+          }
+        }
+        const navMeta = document.getElementById(`nav-meta-` + st.stageId);
+        if (navMeta) {
+          navMeta.textContent = toPersianDigits(res.answered) + ` از ` + toPersianDigits(res.totalQ) + ` پرسش تکمیل شده`;
+        }
+        const stageScoreEl = document.getElementById(`stage-score-` + st.stageId);
+        if (stageScoreEl) {
+          stageScoreEl.textContent = toPersianDigits(res.score);
+        }
+      });
+
+      const totalScoreVal = document.getElementById(`total-score-val`);
+      if (totalScoreVal) totalScoreVal.textContent = toPersianDigits(grandScore);
+
+      const completionCount = document.getElementById(`completion-count`);
+      if (completionCount) {
+        completionCount.textContent = toPersianDigits(grandAnswered) + ` از ` + toPersianDigits(grandQuestions) + ` پرسش پاسخ داده شده`;
+      }
+
+      const progressFill = document.getElementById(`total-progress-fill`);
+      if (progressFill) {
+        const pct = Math.round((grandAnswered / grandQuestions) * 100);
+        progressFill.style.width = pct + `%`;
+      }
+
+      const rank = getRankLabel(grandScore, grandAnswered);
+      const rankText = document.getElementById(`rank-text`);
+      if (rankText) rankText.textContent = rank;
+
+      const reportScore = document.getElementById(`report-total-score`);
+      if (reportScore) reportScore.textContent = toPersianDigits(grandScore);
+
+      const reportPct = document.getElementById(`report-percent`);
+      if (reportPct) reportPct.textContent = toPersianDigits(grandScore) + `%`;
+
+      const reportAns = document.getElementById(`report-answered-summary`);
+      if (reportAns) reportAns.textContent = toPersianDigits(grandAnswered) + ` از ` + toPersianDigits(grandQuestions) + ` پرسش پاسخ داده شده`;
+
+      const reportRank = document.getElementById(`report-rank-title`);
+      if (reportRank) reportRank.textContent = rank;
+
+      const pledgeSummary = document.getElementById(`report-earth-pledges`);
+      if (pledgeSummary) {
+        const totalPledges = appState.pledges.length + (appState.customPledge ? 1 : 0);
+        pledgeSummary.textContent = toPersianDigits(totalPledges) + ` تعهد زیست‌محیطی ثبت‌شده`;
+      }
+
+      const adviceBox = document.getElementById(`report-advice-box`);
+      if (adviceBox) {
+        if (grandAnswered === 0) {
+          adviceBox.textContent = `هنوز پرسشی پاسخ داده نشده است. با آزمایش‌های هر مرحله پیش بروید و امتیاز خود را در رصدخانه ثبت کنید.`;
+        } else if (grandAnswered < grandQuestions) {
+          adviceBox.textContent = appState.studentName + ` عزیز، تاکنون ` + toPersianDigits(grandAnswered) + ` پرسش از ` + toPersianDigits(grandQuestions) + ` پرسش را پاسخ داده‌اید و ` + toPersianDigits(grandScore) + ` امتیاز کسب کرده‌اید. برای دریافت کارنامه کامل به بقیه پرسش‌ها نیز پاسخ دهید.`;
+        } else if (grandScore >= 85) {
+          adviceBox.textContent = `آفرین ` + appState.studentName + `! با کسب ` + toPersianDigits(grandScore) + ` امتیاز از ۱۰۰، تسلط کامل خود را بر درس آسمان در شب، منظومه شمسی، ماه قمری و مراقبت از زمین نشان دادید.`;
+        } else {
+          adviceBox.textContent = appState.studentName + ` گرامی، همه مراحل با امتیاز ` + toPersianDigits(grandScore) + ` از ۱۰۰ به پایان رسید. می‌توانید توضیحات پرسش‌های نادرست را دوباره مرور کنید و یا در صورت تمایل آزمون را بازنشانی نمایید.`;
+        }
+      }
+    }
+
+    function saveStudentName() {
+      const input = document.getElementById(`student-name-input`);
+      const status = document.getElementById(`global-status-msg`);
+      if (!input) return;
+      const trimmed = input.value.trim();
+      if (!trimmed) {
+        if (status) status.textContent = `لطفاً نام را خالی نگذارید.`;
+        return;
+      }
+      appState.studentName = trimmed;
+      const heroName = document.getElementById(`hero-student-name`);
+      if (heroName) heroName.textContent = trimmed;
+      const reportName = document.getElementById(`report-student-name`);
+      if (reportName) reportName.textContent = trimmed;
+      if (status) status.textContent = `نام دانش‌آموز ذخیره شد.`;
+      updateAllScoreboards();
+      persistState();
+    }
+
+    function handleResetAll(btn) {
+      const status = document.getElementById(`global-status-msg`);
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-circle" aria-hidden="true"></i><span>برای تأیید، دوباره کلیک کنید</span>`;
+        if (window.lucide) window.lucide.createIcons();
+        if (status) status.textContent = `برای بازنشانی همه امتیازها دوباره کلیک کنید.`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>شروع مجدد آزمون‌ها</span>`;
+      if (window.lucide) window.lucide.createIcons();
+
+      appState.answers = {};
+      appState.pledges = [];
+      appState.customPledge = ``;
+      const customInput = document.getElementById(`custom-pledge-input`);
+      if (customInput) customInput.value = ``;
+      renderAllQuizzes();
+      renderEarthPledges();
+      updateAllScoreboards();
+      if (status) status.textContent = `همه آزمون‌ها و امتیازها بازنشانی شدند.`;
+      persistState();
+    }
+
+    /* ---------- STAGE 1: STRAW LAB ---------- */
+    function setStrawView(view) {
+      appState.strawView = view;
+      const ids = [`top`, `front`, `side`];
+      ids.forEach(function(id) {
+        const b = document.getElementById(`view-` + id + `-btn`);
+        if (b) {
+          if (id === view) b.classList.add(`btn-active`);
+          else b.classList.remove(`btn-active`);
+        }
+      });
+      renderStrawLab();
+      persistState();
+    }
+
+    function toggleConstellationLines() {
+      appState.showConstellationLines = !appState.showConstellationLines;
+      const btn = document.getElementById(`toggle-lines-btn`);
+      if (btn) {
+        btn.textContent = appState.showConstellationLines ? `وصل کردن نقطه‌ها: روشن` : `وصل کردن نقطه‌ها: خاموش`;
+      }
+      renderStrawLab();
+      persistState();
+    }
+
+    function renderStrawLab() {
+      const container = document.getElementById(`straw-svg-container`);
+      const caption = document.getElementById(`straw-view-caption`);
+      if (!container) return;
+
+      const view = appState.strawView;
+      const showLines = appState.showConstellationLines;
+      let svgParts = [];
+
+      svgParts.push(`<svg viewBox="0 0 420 260" role="img" aria-label="نمای آزمایش هفت نی">`);
+
+      // Subtle background grid
+      for (let gx = 40; gx <= 380; gx += 40) {
+        svgParts.push(`<line x1="` + gx + `" y1="15" x2="` + gx + `" y2="245" stroke="var(--outline-variant)" stroke-width="0.6" stroke-dasharray="3 4" />`);
+      }
+      for (let gy = 30; gy <= 230; gy += 40) {
+        svgParts.push(`<line x1="20" y1="` + gy + `" x2="400" y2="` + gy + `" stroke="var(--outline-variant)" stroke-width="0.6" stroke-dasharray="3 4" />`);
+      }
+
+      if (view === `top`) {
+        if (showLines) {
+          const pts = STRAWS.map(function(s) { return s.xTop + `,` + s.yTop; }).join(` `);
+          svgParts.push(`<polyline points="` + pts + `,245,132" fill="none" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="5 4" />`);
+        }
+        STRAWS.forEach(function(s) {
+          svgParts.push(`<circle cx="` + s.xTop + `" cy="` + s.yTop + `" r="11" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" />`);
+          svgParts.push(`<circle cx="` + s.xTop + `" cy="` + s.yTop + `" r="4" fill="var(--primary)" />`);
+          svgParts.push(`<text x="` + s.xTop + `" y="` + (s.yTop - 16) + `" fill="var(--on-surface)" font-size="12" text-anchor="middle" font-family="var(--font-body)">` + toPersianDigits(s.id) + `</text>`);
+        });
+        if (caption) {
+          caption.textContent = `مشاهده از بالا (ستون ۱ کتاب): سر نی‌های ۱ تا ۷ روی میز مانند ملاقه یا صورت فلکی «خرس بزرگ (دُبِّ اکبر)» دیده می‌شوند، اما از این زاویه تفاوت ارتفاع آن‌ها پیدا نیست.`;
+        }
+      } else {
+        // Front or Side elevation showing the table baseline and actual straw lengths!
+        const baseY = 225;
+        svgParts.push(`<line x1="25" y1="` + baseY + `" x2="395" y2="` + baseY + `" stroke="var(--outline)" stroke-width="2" />`);
+        svgParts.push(`<text x="385" y="244" fill="var(--on-surface-variant)" font-size="11" text-anchor="end" font-family="var(--font-body)">سطح میز (معادل ناظر روی زمین)</text>`);
+
+        const ordered = view === `front`
+          ? [
+              { s: STRAWS[0], x: 60 },
+              { s: STRAWS[1], x: 110 },
+              { s: STRAWS[2], x: 160 },
+              { s: STRAWS[3], x: 210 },
+              { s: STRAWS[4], x: 260 },
+              { s: STRAWS[6], x: 310 },
+              { s: STRAWS[5], x: 360 }
+            ]
+          : [
+              { s: STRAWS[1], x: 65 },
+              { s: STRAWS[0], x: 115 },
+              { s: STRAWS[2], x: 165 },
+              { s: STRAWS[6], x: 215 },
+              { s: STRAWS[3], x: 265 },
+              { s: STRAWS[5], x: 315 },
+              { s: STRAWS[4], x: 365 }
+            ];
+
+        if (showLines) {
+          const linePts = ordered.map(function(item) {
+            const topY = baseY - item.s.len * 13;
+            return item.x + `,` + topY;
+          }).join(` `);
+          svgParts.push(`<polyline points="` + linePts + `" fill="none" stroke="var(--tertiary)" stroke-width="2" stroke-dasharray="5 4" />`);
+        }
+
+        ordered.forEach(function(item) {
+          const h = item.s.len * 13;
+          const topY = baseY - h;
+          svgParts.push(`<line x1="` + item.x + `" y1="` + baseY + `" x2="` + item.x + `" y2="` + topY + `" stroke="var(--secondary)" stroke-width="4" stroke-linecap="round" />`);
+          svgParts.push(`<circle cx="` + item.x + `" cy="` + topY + `" r="7" fill="var(--primary)" />`);
+          svgParts.push(`<text x="` + item.x + `" y="` + (topY - 13) + `" fill="var(--on-surface)" font-size="11" text-anchor="middle" font-family="var(--font-body)">نی ` + toPersianDigits(item.s.id) + ` (` + toPersianDigits(item.s.len) + `)</text>`);
+        });
+
+        if (caption) {
+          caption.textContent = view === `front`
+            ? `مشاهده از روبه‌رو (ستون ۲): حالا کاملاً مشخص است که فاصله قطعات آلومینیم (ستاره‌ها) با میز یکسان نیست؛ بلندترین نی شماره ۲ (۱۳ سانتی‌متر) و کوتاه‌ترین نی شماره ۵ (۶ سانتی‌متر) است.`
+            : `مشاهده از کنار (ستون ۳): تغییر زاویه دید نشان می‌دهد ستاره‌هایی که از زمین کنار هم به نظر می‌رسند، در عمق آسمان فاصله‌های بسیار متفاوتی از ما دارند.`;
+        }
+      }
+
+      svgParts.push(`</svg>`);
+      container.innerHTML = svgParts.join(``);
+    }
+
+    /* ---------- STAGE 2: SOLAR SYSTEM LAB ---------- */
+    function renderPlanetsTable() {
+      const tbody = document.getElementById(`planets-table-body`);
+      if (!tbody) return;
+      tbody.innerHTML = PLANETS.map(function(p) {
+        const cls = p.order === appState.selectedPlanetOrder ? `active-row` : ``;
+        return `<tr class="` + cls + `" onclick="selectPlanet(` + p.order + `)" style="cursor:pointer;">`
+          + `<td class="num-cell">` + toPersianDigits(p.order) + `</td>`
+          + `<td><strong>` + p.name + `</strong></td>`
+          + `<td class="num-cell">` + toPersianDigits(p.radiusCm) + `</td>`
+          + `<td>` + p.summary + `</td>`
+          + `</tr>`;
+      }).join(``);
+    }
+
+    function renderPlanetChips() {
+      const wrap = document.getElementById(`planet-chips`);
+      if (!wrap) return;
+      wrap.innerHTML = PLANETS.map(function(p) {
+        const selected = p.order === appState.selectedPlanetOrder ? ` selected` : ``;
+        return `<button type="button" class="planet-chip` + selected + `" onclick="selectPlanet(` + p.order + `)">`
+          + `<span>` + toPersianDigits(p.order) + `. ` + p.short + `</span>`
+          + `</button>`;
+      }).join(``);
+    }
+
+    function renderPlanetDetail() {
+      const box = document.getElementById(`planet-detail-box`);
+      if (!box) return;
+      const p = PLANETS.find(function(item) { return item.order === appState.selectedPlanetOrder; }) || PLANETS[2];
+      box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-sm);">`
+        + `<strong style="font-family:var(--font-headline);font-size:var(--subhead-size);color:var(--primary);">` + p.name + `</strong>`
+        + `<span class="sky-badge">مدار شماره ` + toPersianDigits(p.order) + ` • شعاع در فعالیت حیاط: ` + toPersianDigits(p.radiusCm) + ` سانتی‌متر</span>`
+        + `</div>`
+        + `<p class="lab-caption" style="color:var(--on-surface);">` + p.summary + `</p>`;
+    }
+
+    function selectPlanet(order) {
+      appState.selectedPlanetOrder = order;
+      renderPlanetChips();
+      renderPlanetDetail();
+      renderPlanetsTable();
+      drawSolarSystemSvg();
+      persistState();
+    }
+
+    function toggleOrbitAnimation() {
+      appState.orbitAnimating = !appState.orbitAnimating;
+      const btn = document.getElementById(`orbit-anim-btn`);
+      if (btn) {
+        btn.innerHTML = appState.orbitAnimating
+          ? `<i data-lucide="pause" aria-hidden="true"></i><span>توقف چرخش مدارها</span>`
+          : `<i data-lucide="play" aria-hidden="true"></i><span>ادامه چرخش مدارها</span>`;
+        if (window.lucide) window.lucide.createIcons();
+      }
+      if (appState.orbitAnimating) {
+        lastTickTime = null;
+        startOrbitLoop();
+      } else if (orbitAnimFrame) {
+        cancelAnimationFrame(orbitAnimFrame);
+        orbitAnimFrame = null;
+      }
+      persistState();
+    }
+
+    function toggleLightReflectionDemo() {
+      appState.lightDemo = !appState.lightDemo;
+      const btn = document.getElementById(`light-demo-btn`);
+      if (btn) {
+        btn.textContent = appState.lightDemo ? `نمایش بازتاب نور خورشید: روشن` : `نمایش بازتاب نور خورشید: خاموش`;
+        if (appState.lightDemo) btn.classList.add(`btn-active`);
+        else btn.classList.remove(`btn-active`);
+      }
+      drawSolarSystemSvg();
+      persistState();
+    }
+
+    function drawSolarSystemSvg() {
+      const container = document.getElementById(`solar-svg-container`);
+      if (!container) return;
+      const cx = 210;
+      const cy = 190;
+      let parts = [];
+      parts.push(`<svg viewBox="0 0 420 380" role="img" aria-label="مدارهای منظومه خورشیدی">`);
+
+      // Direction label (Counter-clockwise)
+      parts.push(`<text x="16" y="24" fill="var(--tertiary)" font-size="11" font-family="var(--font-body)">جهت چرخش: برخلاف حرکت عقربه‌های ساعت</text>`);
+
+      // Orbits
+      PLANETS.forEach(function(p) {
+        const isSel = p.order === appState.selectedPlanetOrder;
+        parts.push(`<circle cx="` + cx + `" cy="` + cy + `" r="` + p.orbitR + `" fill="none" stroke="` + (isSel ? `var(--primary)` : `var(--outline-variant)`) + `" stroke-width="` + (isSel ? `1.5` : `0.9`) + `" stroke-dasharray="` + (isSel ? `none` : `3 3`) + `" />`);
+      });
+
+      // Sun
+      parts.push(`<circle cx="` + cx + `" cy="` + cy + `" r="21" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" />`);
+      parts.push(`<circle cx="` + cx + `" cy="` + cy + `" r="14" fill="var(--primary)" />`);
+      parts.push(`<text x="` + cx + `" y="` + (cy + 32) + `" fill="var(--primary)" font-size="10" text-anchor="middle" font-family="var(--font-body)">خورشید (ستاره)</text>`);
+
+      // Planets (counter-clockwise => subtract angle in SVG Y-down coordinate system)
+      PLANETS.forEach(function(p) {
+        const theta = -orbitAngleBase * p.speed + (p.order * 0.9);
+        const px = cx + Math.cos(theta) * p.orbitR;
+        const py = cy + Math.sin(theta) * p.orbitR;
+        const isSel = p.order === appState.selectedPlanetOrder;
+
+        if (appState.lightDemo && isSel) {
+          parts.push(`<line x1="` + cx + `" y1="` + cy + `" x2="` + px.toFixed(1) + `" y2="` + py.toFixed(1) + `" stroke="var(--primary)" stroke-width="1.8" stroke-dasharray="4 3" />`);
+          parts.push(`<text x="` + ((cx + px) / 2).toFixed(1) + `" y="` + ((cy + py) / 2 - 6).toFixed(1) + `" fill="var(--primary)" font-size="10" text-anchor="middle" font-family="var(--font-body)">تابش و بازتاب نور</text>`);
+        }
+
+        if (p.hasRing) {
+          parts.push(`<ellipse cx="` + px.toFixed(1) + `" cy="` + py.toFixed(1) + `" rx="` + (p.size + 6) + `" ry="4" fill="none" stroke="var(--primary)" stroke-width="1.4" transform="rotate(-18 ` + px.toFixed(1) + ` ` + py.toFixed(1) + `)" />`);
+        }
+
+        if (isSel) {
+          parts.push(`<circle cx="` + px.toFixed(1) + `" cy="` + py.toFixed(1) + `" r="` + (p.size + 5) + `" fill="none" stroke="var(--tertiary)" stroke-width="1.5" />`);
+        }
+
+        parts.push(`<circle cx="` + px.toFixed(1) + `" cy="` + py.toFixed(1) + `" r="` + p.size + `" fill="` + p.colorVar + `" style="cursor:pointer;" onclick="selectPlanet(` + p.order + `)" />`);
+        parts.push(`<text x="` + px.toFixed(1) + `" y="` + (py - p.size - 6).toFixed(1) + `" fill="` + (isSel ? `var(--on-surface)` : `var(--on-surface-variant)`) + `" font-size="10" text-anchor="middle" font-family="var(--font-body)" style="cursor:pointer;" onclick="selectPlanet(` + p.order + `)">` + p.short + `</text>`);
+      });
+
+      parts.push(`</svg>`);
+      container.innerHTML = parts.join(``);
+    }
+
+    function startOrbitLoop() {
+      const reduced = window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+      if (reduced || !appState.orbitAnimating) {
+        drawSolarSystemSvg();
+        return;
+      }
+      function step(ts) {
+        if (!appState.orbitAnimating) return;
+        if (lastTickTime !== null) {
+          const dt = Math.min(0.05, (ts - lastTickTime) / 1000);
+          orbitAngleBase += dt * 0.45;
+        }
+        lastTickTime = ts;
+        drawSolarSystemSvg();
+        orbitAnimFrame = requestAnimationFrame(step);
+      }
+      if (orbitAnimFrame) cancelAnimationFrame(orbitAnimFrame);
+      orbitAnimFrame = requestAnimationFrame(step);
+    }
+
+    /* ---------- STAGE 3: MOON PHASE SIMULATOR ---------- */
+    function renderMoonNightPills() {
+      const wrap = document.getElementById(`moon-night-pills`);
+      if (!wrap) return;
+      let html = ``;
+      for (let n = 1; n <= 14; n++) {
+        const active = n === appState.moonNight ? ` active` : ``;
+        html += `<button type="button" class="night-pill` + active + `" onclick="setMoonNightFromButton(` + n + `)">شب ` + toPersianDigits(n) + `</button>`;
+      }
+      wrap.innerHTML = html;
+    }
+
+    function setMoonNightFromSlider(val) {
+      appState.moonNight = Number(val);
+      renderMoonPhaseUI();
+      persistState();
+    }
+
+    function setMoonNightFromButton(night) {
+      appState.moonNight = Number(night);
+      const slider = document.getElementById(`moon-night-slider`);
+      if (slider) slider.value = String(night);
+      renderMoonPhaseUI();
+      persistState();
+    }
+
+    function renderMoonPhaseUI() {
+      const n = appState.moonNight;
+      const badge = document.getElementById(`moon-night-badge`);
+      if (badge) badge.textContent = `شب ` + toPersianDigits(n) + ` ماه قمری`;
+
+      const readout = document.getElementById(`moon-slider-readout`);
+      if (readout) readout.textContent = `شب ` + toPersianDigits(n) + ` از ۱۴`;
+
+      renderMoonNightPills();
+      drawMoonSvg(n);
+
+      const cap = document.getElementById(`moon-phase-caption`);
+      if (cap) {
+        if (n <= 3) {
+          cap.textContent = `شب ` + toPersianDigits(n) + ` (هلال اول ماه): بخش کوچکی از سطح ماه که نور خورشید به آن تابیده از زمین به صورت هلال باریک دیده می‌شود.`;
+        } else if (n <= 6) {
+          cap.textContent = `شب ` + toPersianDigits(n) + `: با حرکت ماه به دور زمین، بخش روشن‌شده قابل مشاهده هر شب بزرگ‌تر می‌شود.`;
+        } else if (n === 7 || n === 8) {
+          cap.textContent = `شب ` + toPersianDigits(n) + ` (تربیع اول / نیمه‌ماه): حدود نیمی از قرص ماه از زمین روشن دیده می‌شود.`;
+        } else if (n <= 12) {
+          cap.textContent = `شب ` + toPersianDigits(n) + `: بیش از نیمی از سطح ماه نور خورشید را به سوی زمین بازتاب می‌دهد (مهتاب پرنورتر می‌شود).`;
+        } else {
+          cap.textContent = `شب ` + toPersianDigits(n) + ` (بدر / ماه کامل): تمام روی رو به زمین ماه توسط خورشید روشن شده و مهتاب در بیشترین درخشش خود است.`;
+        }
+      }
+    }
+
+    function drawMoonSvg(night) {
+      const container = document.getElementById(`moon-svg-container`);
+      if (!container) return;
+
+      // Fraction illuminated during nights 1..14 (roughly 0.05 to 1.0)
+      const f = Math.min(1, Math.max(0.06, night / 14));
+      const r = 64;
+      const cx = 125;
+      const cy = 125;
+
+      // Build lit path on right semicircle + elliptical inner terminator
+      // For f < 0.5, rx = r * (1 - 2*f) curving right (sweep 0); for f > 0.5, curving left (sweep 1)
+      const rx = Math.abs(r * (1 - 2 * f));
+      const innerSweep = f <= 0.5 ? 0 : 1;
+      const litPath = `M ` + cx + ` ` + (cy - r)
+        + ` A ` + r + ` ` + r + ` 0 0 1 ` + cx + ` ` + (cy + r)
+        + ` A ` + rx.toFixed(2) + ` ` + r + ` 0 0 ` + innerSweep + ` ` + cx + ` ` + (cy - r) + ` Z`;
+
+      // Orbital mini-diagram on the right side of the SVG
+      const ex = 315;
+      const ey = 132;
+      const orbitR = 54;
+      const moonTheta = -Math.PI + (night / 14) * Math.PI;
+      const mx = ex + Math.cos(moonTheta) * orbitR;
+      const my = ey + Math.sin(moonTheta) * orbitR;
+
+      let svg = `<svg viewBox="0 0 420 250" role="img" aria-label="نمای ماه در شب ` + night + `">`;
+
+      // Left: Moon appearance from Earth
+      svg += `<text x="` + cx + `" y="28" fill="var(--tertiary)" font-size="11" text-anchor="middle" font-family="var(--font-body)">نمای ماه از زمین (مهتاب)</text>`;
+      svg += `<circle cx="` + cx + `" cy="` + cy + `" r="` + r + `" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5" />`;
+      // Subtle craters on unlit background
+      svg += `<circle cx="` + (cx - 18) + `" cy="` + (cy - 15) + `" r="9" fill="var(--surface-container)" opacity="0.7" />`;
+      svg += `<circle cx="` + (cx + 14) + `" cy="` + (cy + 20) + `" r="11" fill="var(--surface-container)" opacity="0.5" />`;
+      svg += `<circle cx="` + (cx - 24) + `" cy="` + (cy + 24) + `" r="6" fill="var(--surface-container)" opacity="0.7" />`;
+      // Lit portion
+      svg += `<path d="` + litPath + `" fill="var(--on-surface)" />`;
+      svg += `<text x="` + cx + `" y="220" fill="var(--primary)" font-size="12" text-anchor="middle" font-family="var(--font-body)">روشنایی قابل دید: ` + toPersianDigits(Math.round(f * 100)) + `٪</text>`;
+
+      // Divider
+      svg += `<line x1="220" y1="25" x2="220" y2="225" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />`;
+
+      // Right: Orbital position around Earth
+      svg += `<text x="` + ex + `" y="28" fill="var(--tertiary)" font-size="11" text-anchor="middle" font-family="var(--font-body)">چرخش ماه به دور زمین</text>`;
+      svg += `<text x="395" y="136" fill="var(--primary)" font-size="10" text-anchor="end" font-family="var(--font-body)">نور خورشید ←</text>`;
+      svg += `<circle cx="` + ex + `" cy="` + ey + `" r="` + orbitR + `" fill="none" stroke="var(--outline-variant)" stroke-width="1.2" stroke-dasharray="3 3" />`;
+      svg += `<circle cx="` + ex + `" cy="` + ey + `" r="14" fill="var(--tertiary)" />`;
+      svg += `<text x="` + ex + `" y="` + (ey + 27) + `" fill="var(--on-surface)" font-size="10" text-anchor="middle" font-family="var(--font-body)">زمین</text>`;
+      svg += `<circle cx="` + mx.toFixed(1) + `" cy="` + my.toFixed(1) + `" r="8" fill="var(--on-surface)" stroke="var(--primary)" stroke-width="1.5" />`;
+      svg += `<text x="` + mx.toFixed(1) + `" y="` + (my - 13).toFixed(1) + `" fill="var(--primary)" font-size="10" text-anchor="middle" font-family="var(--font-body)">ماه</text>`;
+      svg += `</svg>`;
+
+      container.innerHTML = svg;
+    }
+
+    /* ---------- STAGE 4: EARTH CARE CHECKLIST ---------- */
+    function renderEarthPledges() {
+      const list = document.getElementById(`earth-pledge-list`);
+      if (list) {
+        list.innerHTML = EARTH_PLEDGES.map(function(p) {
+          const isChecked = appState.pledges.indexOf(p.id) !== -1;
+          return `<label class="pledge-item` + (isChecked ? ` checked` : ``) + `">`
+            + `<input type="checkbox" class="pledge-checkbox" ` + (isChecked ? `checked` : ``) + ` onchange="toggleEarthPledge('` + p.id + `')">`
+            + `<span>` + p.text + `</span>`
+            + `</label>`;
+        }).join(``);
+      }
+
+      const customInput = document.getElementById(`custom-pledge-input`);
+      if (customInput && appState.customPledge && !customInput.value) {
+        customInput.value = appState.customPledge;
+      }
+
+      const countBadge = document.getElementById(`pledge-count-badge`);
+      if (countBadge) {
+        countBadge.textContent = toPersianDigits(appState.pledges.length) + ` از ۵ اقدام انتخاب شده`;
+      }
+
+      renderEarthHealthVisual();
+    }
+
+    function toggleEarthPledge(id) {
+      const idx = appState.pledges.indexOf(id);
+      if (idx === -1) appState.pledges.push(id);
+      else appState.pledges.splice(idx, 1);
+      renderEarthPledges();
+      updateAllScoreboards();
+      persistState();
+    }
+
+    function saveCustomPledge() {
+      const input = document.getElementById(`custom-pledge-input`);
+      const msg = document.getElementById(`pledge-status-msg`);
+      if (!input) return;
+      const val = input.value.trim();
+      if (!val) {
+        if (msg) msg.textContent = `لطفاً متن تعهد خود را بنویسید.`;
+        return;
+      }
+      appState.customPledge = val;
+      if (msg) msg.textContent = `تعهد «` + val + `» برای ` + appState.studentName + ` ثبت شد.`;
+      renderEarthHealthVisual();
+      updateAllScoreboards();
+      persistState();
+    }
+
+    function renderEarthHealthVisual() {
+      const container = document.getElementById(`earth-svg-container`);
+      const pctBadge = document.getElementById(`earth-health-pct`);
+      const cap = document.getElementById(`earth-health-caption`);
+
+      const totalSteps = 6;
+      const doneSteps = appState.pledges.length + (appState.customPledge ? 1 : 0);
+      const pct = Math.round((doneSteps / totalSteps) * 100);
+
+      if (pctBadge) pctBadge.textContent = toPersianDigits(pct) + ` درصد`;
+      if (cap) {
+        cap.textContent = doneSteps === 0
+          ? `با انتخاب راهکارهای مراقبت از آب، خاک و هوا در فهرست کنار، حلقه پایداری سیاره زمین را کامل کنید.`
+          : `شما تاکنون ` + toPersianDigits(doneSteps) + ` اقدام نگهبانی از زمین را فعال کرده‌اید تا هوا سالم بماند و آب و خاک آلوده نشوند.`;
+      }
+      if (!container) return;
+
+      const r = 72;
+      const circ = 2 * Math.PI * r;
+      const dashOffset = circ * (1 - pct / 100);
+
+      let svg = `<svg viewBox="0 0 360 220" role="img" aria-label="وضعیت حفاظت از سیاره زمین">`;
+      // Progress ring
+      svg += `<circle cx="180" cy="110" r="` + r + `" fill="none" stroke="var(--outline-variant)" stroke-width="10" />`;
+      svg += `<circle cx="180" cy="110" r="` + r + `" fill="none" stroke="var(--positive)" stroke-width="10" stroke-linecap="round" stroke-dasharray="` + circ.toFixed(1) + `" stroke-dashoffset="` + dashOffset.toFixed(1) + `" transform="rotate(-90 180 110)" />`;
+
+      // Blue & white Earth globe in center
+      svg += `<circle cx="180" cy="110" r="52" fill="var(--tertiary)" />`;
+      svg += `<path d="M 150 92 Q 168 76 185 88 Q 202 98 190 116 Q 170 124 152 108 Z" fill="var(--positive)" opacity="0.9" />`;
+      svg += `<path d="M 178 124 Q 198 118 212 132 Q 200 150 180 144 Z" fill="var(--positive)" opacity="0.85" />`;
+      svg += `<path d="M 142 114 Q 165 106 186 116" fill="none" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round" opacity="0.7" />`;
+      svg += `<path d="M 164 82 Q 186 78 206 90" fill="none" stroke="var(--on-surface)" stroke-width="4" stroke-linecap="round" opacity="0.65" />`;
+
+      // Three pillar labels: آب، خاک، هوا
+      svg += `<text x="60" y="65" fill="` + (appState.pledges.indexOf(`water`) !== -1 ? `var(--positive)` : `var(--on-surface-variant)`) + `" font-size="12" text-anchor="middle" font-family="var(--font-body)">صرفه‌جویی آب</text>`;
+      svg += `<text x="60" y="160" fill="` + (appState.pledges.indexOf(`public_transit`) !== -1 ? `var(--positive)` : `var(--on-surface-variant)`) + `" font-size="12" text-anchor="middle" font-family="var(--font-body)">هوای پاک</text>`;
+      svg += `<text x="300" y="112" fill="` + (appState.pledges.indexOf(`bin`) !== -1 || appState.pledges.indexOf(`cloth_bag`) !== -1 ? `var(--positive)` : `var(--on-surface-variant)`) + `" font-size="12" text-anchor="middle" font-family="var(--font-body)">خاک و طبیعت سالم</text>`;
+      svg += `</svg>`;
+
+      container.innerHTML = svg;
+    }
+
+    /* ---------- QUIZ RENDERING & SCORING ---------- */
+    function renderAllQuizzes() {
+      QUIZ_STAGES.forEach(function(st) {
+        renderStageQuiz(st);
+      });
+    }
+
+    function renderStageQuiz(st) {
+      const panel = document.getElementById(`quiz-stage-` + st.stageId);
+      if (!panel) return;
+      const stats = getStageScore(st);
+
+      let html = `<div class="quiz-header">`
+        + `<h3 class="quiz-title">` + st.title + `</h3>`
+        + `<span class="sky-badge">امتیاز این مرحله: ` + toPersianDigits(stats.score) + ` از ` + toPersianDigits(st.maxScore) + `</span>`
+        + `</div>`;
+
+      st.questions.forEach(function(q) {
+        const chosen = appState.answers[q.id];
+        const isAnswered = typeof chosen === `number`;
+        const isCorrect = isAnswered && chosen === q.correctIdx;
+
+        html += `<div class="question-card">`
+          + `<div class="question-top">`
+          + `<p class="question-text">` + q.prompt + `</p>`
+          + `<span class="question-pts">` + toPersianDigits(q.points) + ` امتیاز</span>`
+          + `</div>`
+          + `<div class="options-grid">`;
+
+        q.options.forEach(function(opt, idx) {
+          let cls = `option-btn`;
+          if (isAnswered) {
+            if (idx === q.correctIdx) cls += ` correct`;
+            else if (idx === chosen) cls += ` wrong`;
+          }
+          html += `<button type="button" class="` + cls + `" ` + (isAnswered ? `disabled` : ``) + ` onclick="submitQuizAnswer('` + q.id + `', ` + idx + `, ` + st.stageId + `)">`
+            + `<span>` + opt + `</span>`
+            + (isAnswered && idx === q.correctIdx ? `<i data-lucide="check-circle-2" aria-hidden="true"></i>` : ``)
+            + (isAnswered && idx === chosen && idx !== q.correctIdx ? `<i data-lucide="x-circle" aria-hidden="true"></i>` : ``)
+            + `</button>`;
+        });
+
+        html += `</div>`;
+
+        if (isAnswered) {
+          const fbCls = isCorrect ? `feedback-box show ok` : `feedback-box show err`;
+          const prefix = isCorrect ? `پاسخ درست (+` + toPersianDigits(q.points) + ` امتیاز): ` : `نیاز به مرور بیشتر: `;
+          html += `<div class="` + fbCls + `">` + prefix + q.explanation + `</div>`;
+        } else {
+          html += `<div class="feedback-box"></div>`;
+        }
+
+        html += `</div>`;
+      });
+
+      panel.innerHTML = html;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function submitQuizAnswer(questionId, optionIdx, stageId) {
+      if (typeof appState.answers[questionId] === `number`) return;
+      appState.answers[questionId] = optionIdx;
+
+      const st = QUIZ_STAGES.find(function(item) { return item.stageId === stageId; });
+      if (st) renderStageQuiz(st);
+
+      updateAllScoreboards();
+      persistState();
+    }
+
+    function exportSummaryReport() {
+      let grandScore = 0;
+      let lines = [
+        `کارنامه رصدخانه آموزشی علوم تجربی - درس هشتم: آسمان در شب`,
+        `نام دانش‌آموز: ` + appState.studentName,
+        `--------------------------------------------------`
+      ];
+
+      QUIZ_STAGES.forEach(function(st) {
+        const res = getStageScore(st);
+        grandScore += res.score;
+        lines.push(`مرحله ` + st.stageId + ` (` + st.title + `): ` + res.score + ` از ` + st.maxScore + ` امتیاز (` + res.answered + ` از ` + res.totalQ + ` پرسش)`);
+      });
+
+      lines.push(`--------------------------------------------------`);
+      lines.push(`مجموع امتیاز کل: ` + grandScore + ` از 100`);
+      lines.push(`تعداد تعهدهای مراقبت از زمین: ` + appState.pledges.length + ` از 5`);
+      if (appState.customPledge) {
+        lines.push(`تعهد شخصی: ` + appState.customPledge);
+      }
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `karnameh-aseman-shab.txt`
+        });
+      }
+    }
+
+    function applyRestoredState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+      if (typeof saved.studentName === `string` && saved.studentName.trim()) {
+        appState.studentName = saved.studentName.trim();
+      }
+      if (saved.strawView === `top` || saved.strawView === `front` || saved.strawView === `side`) {
+        appState.strawView = saved.strawView;
+      }
+      if (typeof saved.showConstellationLines === `boolean`) {
+        appState.showConstellationLines = saved.showConstellationLines;
+      }
+      if (typeof saved.selectedPlanetOrder === `number` && saved.selectedPlanetOrder >= 1 && saved.selectedPlanetOrder <= 8) {
+        appState.selectedPlanetOrder = saved.selectedPlanetOrder;
+      }
+      if (typeof saved.orbitAnimating === `boolean`) {
+        appState.orbitAnimating = saved.orbitAnimating;
+      }
+      if (typeof saved.lightDemo === `boolean`) {
+        appState.lightDemo = saved.lightDemo;
+      }
+      if (typeof saved.moonNight === `number` && saved.moonNight >= 1 && saved.moonNight <= 14) {
+        appState.moonNight = saved.moonNight;
+      }
+      if (Array.isArray(saved.pledges)) {
+        appState.pledges = saved.pledges.filter(function(x) { return typeof x === `string`; });
+      }
+      if (typeof saved.customPledge === `string`) {
+        appState.customPledge = saved.customPledge;
+      }
+      if (saved.answers && typeof saved.answers === `object`) {
+        appState.answers = saved.answers;
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          applyRestoredState(saved);
+        } catch (err) {
+          // Proceed with defaults
+        }
+      }
+
+      const nameInput = document.getElementById(`student-name-input`);
+      if (nameInput) nameInput.value = appState.studentName;
+      const heroName = document.getElementById(`hero-student-name`);
+      if (heroName) heroName.textContent = appState.studentName;
+      const reportName = document.getElementById(`report-student-name`);
+      if (reportName) reportName.textContent = appState.studentName;
+
+      // Sync Stage 1 UI
+      setStrawView(appState.strawView);
+      const linesBtn = document.getElementById(`toggle-lines-btn`);
+      if (linesBtn) {
+        linesBtn.textContent = appState.showConstellationLines ? `وصل کردن نقطه‌ها: روشن` : `وصل کردن نقطه‌ها: خاموش`;
+      }
+
+      // Sync Stage 2 UI
+      renderPlanetChips();
+      renderPlanetDetail();
+      renderPlanetsTable();
+      const orbitBtn = document.getElementById(`orbit-anim-btn`);
+      if (orbitBtn) {
+        orbitBtn.innerHTML = appState.orbitAnimating
+          ? `<i data-lucide="pause" aria-hidden="true"></i><span>توقف چرخش مدارها</span>`
+          : `<i data-lucide="play" aria-hidden="true"></i><span>ادامه چرخش مدارها</span>`;
+      }
+      const lightBtn = document.getElementById(`light-demo-btn`);
+      if (lightBtn) {
+        lightBtn.textContent = appState.lightDemo ? `نمایش بازتاب نور خورشید: روشن` : `نمایش بازتاب نور خورشید: خاموش`;
+        if (appState.lightDemo) lightBtn.classList.add(`btn-active`);
+      }
+      startOrbitLoop();
+
+      // Sync Stage 3 UI
+      const moonSlider = document.getElementById(`moon-night-slider`);
+      if (moonSlider) moonSlider.value = String(appState.moonNight);
+      renderMoonPhaseUI();
+
+      // Sync Stage 4 UI
+      renderEarthPledges();
+
+      // Sync Quizzes & Scoreboards
+      renderAllQuizzes();
+      updateAllScoreboards();
+
+      if (window.lucide) window.lucide.createIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      initApp();
+    });
+  </script>
+</body>
+</html>
